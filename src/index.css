@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 50% 96%;
+    --foreground: 25 30% 15%;
+
+    --card: 38 40% 94%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 38 50% 96%;
+    --popover-foreground: 25 30% 15%;
+
+    --primary: 36 70% 45%;
+    --primary-foreground: 38 50% 96%;
+
+    --secondary: 140 20% 85%;
+    --secondary-foreground: 150 25% 20%;
+
+    --muted: 35 25% 90%;
+    --muted-foreground: 25 15% 45%;
+
+    --accent: 18 50% 55%;
+    --accent-foreground: 38 50% 96%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 30% 85%;
+    --input: 35 30% 85%;
+    --ring: 36 70% 45%;
+
+    --radius: 0.75rem;
+
+    --gold: 36 70% 45%;
+    --gold-light: 40 65% 70%;
+    --gold-glow: 38 80% 55%;
+    --sage: 140 20% 40%;
+    --sage-light: 140 20% 85%;
+    --cream: 38 50% 96%;
+    --cream-dark: 35 30% 88%;
+    --warm-brown: 25 30% 15%;
+    --terracotta: 18 50% 55%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-glow)), hsl(var(--gold-light)));
+  }
+
+  .bg-gradient-warm {
+    background: linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--cream-dark)) 100%);
+  }
+
+  .bg-gradient-gold {
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-glow)) 50%, hsl(var(--gold)) 100%);
+  }
+
+  .shadow-golden {
+    box-shadow: 0 10px 40px -10px hsl(var(--gold) / 0.25);
+  }
+
+  .border-golden {
+    border-color: hsl(var(--gold-light) / 0.5);
+  }
+
+  .divider-om {
+    @apply flex items-center justify-center gap-4 text-primary/40;
+  }
+
+  .divider-om::before,
+  .divider-om::after {
+    content: '';
+    @apply flex-1 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent;
+  }
+}
